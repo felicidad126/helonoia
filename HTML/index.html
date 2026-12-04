@@ -182,11 +182,14 @@ p{margin:0;text-wrap:pretty}
 .bubble{position:absolute;left:0;top:2%;z-index:2;max-width:min(250px,48%);padding:12px 16px;border-radius:20px 20px 4px 20px;background:var(--paper);color:var(--paper-ink);font:600 15px/1.35 var(--f-t);box-shadow:0 14px 34px rgba(0,0,0,.4);
   opacity:0;transform:translateY(10px) scale(.94);transform-origin:100% 100%;transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
 .bubble.show{opacity:1;transform:none}
+/* HP dan tablet: teks dan tombol dulu, maskot mengintip di bawahnya */
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;min-height:0}
-  .hero-art{order:-1;max-width:400px}
-  .hero h1{margin-top:22px}
+  .hero-art{max-width:340px}
+  .hero h1{margin:16px 0 18px}
 }
+/* HP sempit (360px): dua tombol hero tetap satu baris, supaya maskot cukup terlihat untuk memulai perkenalannya */
+@media (max-width:380px){.hero .btn{padding:0 20px}}
 
 /* ---------- Maskot hero: animasi perkenalan (komponen mk-*) ---------- */
 .mk-stage{position:relative;width:100%;container-type:inline-size}
@@ -196,7 +199,7 @@ p{margin:0;text-wrap:pretty}
 .mk-layer{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 .mk-color{position:relative;height:auto;-webkit-touch-callout:none}
 .mk-flash{position:absolute;z-index:1;inset:8% 6% 4%;border-radius:50%;pointer-events:none;opacity:0;
-  background:radial-gradient(closest-side,rgba(178,107,255,.7),rgba(178,107,255,.18) 60%,rgba(178,107,255,0))}
+  background:radial-gradient(closest-side,rgba(178,107,255,.5),rgba(178,107,255,.18) 60%,rgba(178,107,255,0))}
 .mk-bubble{position:absolute;right:-2%;top:-3%;z-index:2;max-width:min(230px,44%);margin:0;padding:12px 16px;
   border-radius:20px 20px 20px 4px;background:var(--paper);color:var(--paper-ink);font:600 15px/1.35 var(--f-t);
   box-shadow:0 14px 34px rgba(0,0,0,.4);transform-origin:0 100%}
@@ -207,6 +210,10 @@ p{margin:0;text-wrap:pretty}
 .mk-hint svg{width:18px;height:18px;flex:none}
 @container (max-width:440px){
   .mk-bubble{top:-11%;right:-1%;max-width:41%;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:13px}
+}
+/* Di HP tombol ada tepat di atas maskot, jadi gelembung tetap di dalam batas atas panggung (tidak menimpa tombol) */
+@media (max-width:900px){
+  .hero-art .mk-bubble{top:-2%;right:-2%;max-width:46%}
 }
 
 .mk-rig,.mk-breath{transform-origin:50% 100%}
@@ -289,16 +296,19 @@ h2 span{color:var(--violet)}
 
 /* ---------- Maskot ---------- */
 .anatomy{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.anatomy .stage{padding:4% 6% 2%;border:1px solid var(--line);border-radius:36px;background:radial-gradient(circle at 55% 45%,rgba(178,107,255,.22),rgba(178,107,255,0) 62%),var(--bg-2)}
+.anatomy .stage{padding:4% 6% 2%;border:1px solid var(--line);border-radius:36px;background:radial-gradient(circle at 55% 45%,rgba(178,107,255,.12),rgba(178,107,255,0) 62%),var(--bg-2)}
 .mark circle{fill:var(--lime);stroke:var(--bg-2);stroke-width:10}
 .mark text{font:700 40px var(--f-d);fill:var(--night);text-anchor:middle;dominant-baseline:central}
 .mark .ring{fill:none;stroke:var(--lime);stroke-width:5;opacity:0}
-.mark.on .ring{animation:ring 1.1s var(--ease) infinite}
+/* Penanda yang menyala berdenyut dua kali lalu diam dengan cincin tetap terlihat (gerakan otomatis di bawah 5 detik) */
+.mark.on .ring{opacity:.9;animation:ring 1.1s var(--ease) 2}
 @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 .mark .ring{transform-box:fill-box;transform-origin:center}
 .parts{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .parts li{display:grid;grid-template-columns:38px 1fr;gap:16px;padding:18px 20px;border-radius:22px;transition:background .2s}
-.parts li:hover,.parts li.on{background:var(--card)}
+/* Dengan JS, kelas .on yang menyorot (termasuk saat mouse menyorot), jadi :hover yang menempel setelah diketuk di HP
+   tidak membuat dua kartu tersorot. Tanpa JS, :hover tetap jalan seperti biasa. */
+.parts li.on,html:not(.js) .parts li:hover{background:var(--card)}
 .parts .n{width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--night);font:700 17px/38px var(--f-d);text-align:center}
 .parts h3{padding-top:5px;font-size:22px;font-weight:600}
 .parts p{margin-top:6px;color:var(--muted)}
@@ -925,17 +935,40 @@ var KONTAK = { whatsapp: "", instagram: "", email: "" };
     document.getElementById("hint").textContent = "Ketuk si monster. Dia curiga, tapi ramah.";
   }
 
-  /* Penanda anatomi menyala saat bagiannya disorot */
-  var marks = document.querySelectorAll(".mark");
-  document.querySelectorAll(".parts li").forEach(function (item) {
-    function on() {
-      marks.forEach(function (m) { m.classList.toggle("on", m.getAttribute("data-mark") === item.getAttribute("data-part")); });
-      item.classList.add("on");
+  /* Penanda anatomi menyala untuk bagian yang sedang di tengah layar, jadi jalan juga di HP dan saat menggulir
+     dengan keyboard. Mouse yang menyorot sebuah bagian didahulukan; saat mouse pergi, kembali ke bagian di tengah. */
+  (function () {
+    var marks = [].slice.call(document.querySelectorAll(".mark"));
+    var items = [].slice.call(document.querySelectorAll(".parts li"));
+    var tengah = null, sorot = null, dekat = [];
+    function nyalakan() {
+      var item = sorot || tengah, n = item ? item.getAttribute("data-part") : null;
+      items.forEach(function (li) { li.classList.toggle("on", li === item); });
+      marks.forEach(function (m) { m.classList.toggle("on", m.getAttribute("data-mark") === n); });
     }
-    function off() { marks.forEach(function (m) { m.classList.remove("on"); }); item.classList.remove("on"); }
-    item.addEventListener("mouseenter", on);
-    item.addEventListener("mouseleave", off);
-  });
+    items.forEach(function (item) {
+      /* Hanya mouse dan pena yang menyorot; ketukan jari tidak "mengunci" sebuah bagian */
+      item.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") { sorot = item; nyalakan(); } });
+      item.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch" && sorot === item) { sorot = null; nyalakan(); } });
+    });
+    if (!("IntersectionObserver" in window)) return;
+    /* Pita tipis di tengah layar. Bila dua bagian menyentuhnya, yang paling dekat ke tengah yang menyala. */
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = dekat.indexOf(e.target);
+        if (e.isIntersecting && i < 0) dekat.push(e.target);
+        else if (!e.isIntersecting && i >= 0) dekat.splice(i, 1);
+      });
+      var mid = innerHeight / 2, jarak = Infinity;
+      tengah = null;
+      dekat.forEach(function (li) {
+        var r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < jarak) { jarak = d; tengah = li; }
+      });
+      nyalakan();
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    items.forEach(function (li) { io.observe(li); });
+  })();
 
   /* Muncul saat digulir */
   var rv = document.querySelectorAll(".rv");
