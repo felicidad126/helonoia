@@ -1,7 +1,7 @@
 # Rencana: perbaikan aksesibilitas P1 di helonoia.com
 
 Sumber: audit `$impeccable audit` terhadap https://helonoia.com/ (3 Desember 2026, skor 16/20).
-Status: **Fase 0 sampai 3 selesai dan sudah tayang (PR #15 di-merge 4 Des 2026). Fase 4: verifikasi live selesai, tinggal cek manual di HP Android (Langkah 4.2).**
+Status: **Semua fase selesai (4 Des 2026). PR #15 di-merge dan tayang, verifikasi live lulus, dan cek di HP Android dengan mode hemat baterai sudah dikonfirmasi pemilik.**
 
 Dua temuan P1 yang dikerjakan:
 
@@ -147,7 +147,7 @@ Terverifikasi bila: situs live lulus `verify-p1.js`, dan skor Aksesibilitas audi
 
 ## Belum ditentukan
 
-- Fase 4: perilaku HP Android sungguhan dengan hemat baterai hanya bisa dipastikan di perangkat (Langkah 4.2).
+- Tidak ada. Perilaku HP Android sungguhan sudah dikonfirmasi pemilik (Langkah 4.2).
 
 ## Selalu / Tidak pernah
 
@@ -171,4 +171,4 @@ Terverifikasi bila: situs live lulus `verify-p1.js`, dan skor Aksesibilitas audi
 | 1. Gerak | selesai (41/41 cek lokal hijau) |
 | 2. Fokus | selesai (ring night di lime 16,87:1) |
 | 3. Dokumen dan PR | selesai, PR #15 di-merge dan sudah deploy |
-| 4. Verifikasi live | 4.1 selesai (`verify-p1.js` di situs live 41/41 lulus; audit ulang: Aksesibilitas 4 menurut penilaian sesi ini, temuan tersisa hanya P2/P3 di luar cakupan). 4.2 belum: cek di HP Android dengan mode hemat baterai, oleh pemilik |
+| 4. Verifikasi live | 4.1 selesai (`verify-p1.js` di situs live 41/41 lulus; audit ulang: Aksesibilitas 4 menurut penilaian sesi ini, temuan tersisa hanya P2/P3 di luar cakupan). 4.2 selesai: pemilik mengecek di HP Android dengan mode hemat baterai, hasilnya sesuai (maskot muncul lewat fade) |
