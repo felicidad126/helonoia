@@ -156,7 +156,7 @@ Tidak ada sesi lanjutan setelah PR 3. Setelah PR 1–3 di-merge, buka satu sesi 
 - Arah pilihan pemilik: **C. Ikon sebagai ilustrasi.** Empat kartu berukuran tidak sama (7/5 lalu 5/7 kolom di desktop, satu kolom di HP). Ikon dari `helonoia/ikon/` dibuat besar dan terpotong di sudut kartu, tanpa kotak ikon. Kartu 2 memakai `--deep`, kartu 4 memakai `--bg` dengan ikon lime. Tanpa warna, font, atau gambar baru.
 - Branch: `claude/sweet-noether-2s2k97`
 - Base PR: `main` (PR 1 dan PR 2 sudah di-merge)
-- PR: (lihat daftar PR di repo)
+- PR: [felicidad126/helonoia#20](https://github.com/felicidad126/helonoia/pull/20) (base `main`)
 - Hasil verifikasi lokal: `node cek/verify-sifat.js http://localhost:8080/` **29/29 lulus**. `verify-p1.js` **44/44 lulus**. `verify-p2.js` **63/63 lulus**.
 - Hasil verifikasi live: (diisi di sesi setelah merge)
 - Fase 4 rencana P2-P3 (verifikasi live PR 2) belum dikerjakan di sesi ini. Dikerjakan bersama Fase 4 rencana ini setelah PR 3 di-merge.
