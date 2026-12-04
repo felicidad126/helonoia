@@ -9,6 +9,7 @@ Halaman perkenalan brand **Helonoia** beserta aset mereknya: maskot, logo, dan i
 | [`RENCANA-PINDAH-DOMAIN.md`](RENCANA-PINDAH-DOMAIN.md) | Rencana dan hasil pindah domain katalog undangan dari invitation.helonoia.net ke invitation.helonoia.com (selesai 20 November 2026). |
 | [`RENCANA-AKSESIBILITAS-P1.md`](RENCANA-AKSESIBILITAS-P1.md) | Rencana dan hasil perbaikan aksesibilitas P1 di halaman brand: mode tenang (reduced-motion dan tombol "Diamkan monster") serta warna ring fokus (Desember 2026). |
 | [`RENCANA-PERBAIKAN-P2-P3.md`](RENCANA-PERBAIKAN-P2-P3.md) | Rencana dan hasil perbaikan P2–P3: bagian atas di HP (teks dulu, maskot di bawahnya), penanda anatomi yang menyala saat digulir, dan glow yang diredam (Desember 2026). Kontak belum diisi. |
+| [`RENCANA-KARTU-SIFAT.md`](RENCANA-KARTU-SIFAT.md) | Rencana dan hasil kartu "Empat kebiasaan kami" yang khas Helonoia: empat kartu berukuran tidak sama dengan ikon besar terpotong di sudut (Desember 2026). |
 | [`cek/`](cek/) | Skrip verifikasi halaman brand (Playwright + Chromium, tanpa `package.json`): `verify-p1.js` (mode tenang, tombol "Diamkan monster", ring fokus) dan `verify-p2.js` (hero di HP, desktop tidak bergeser, penanda anatomi, glow, kontak). Jalankan `python3 -m http.server 8080 -d HTML`, lalu `node cek/verify-p1.js http://localhost:8080/` dan `node cek/verify-p2.js http://localhost:8080/`. Tambahkan `--foto=<folder>` untuk menyimpan screenshot. |
 | [`JADWAL-PINDAH-DOMAIN.md`](JADWAL-PINDAH-DOMAIN.md) | Jadwal awal pindah domain (tidak dipakai, karena migrasi dipercepat), beserta langkah rollback dan skrip uji untuk pemantauan. |
 | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Deploy otomatis `HTML/` ke server setiap push ke `main`. Cara menyiapkannya: [`DEPLOY-HELONOIA.md`](DEPLOY-HELONOIA.md#update-otomatis-cicd). |
@@ -57,7 +58,7 @@ cd helonoia && python3 helonoia_monster.py
 
 ## Ikon kebiasaan
 
-Grid 32×32, garis 2.4 dengan ujung dan sambungan membulat, dan `currentColor`, jadi warnanya mengikuti CSS induknya.
+Grid 32×32, garis 2.4 dengan ujung dan sambungan membulat, dan `currentColor`, jadi warnanya mengikuti CSS induknya. Di bagian "Empat kebiasaan kami" ikon ini dipakai besar sebagai ilustrasi yang terpotong di sudut kartu (tanpa kotak ikon), dan warnanya diatur per kartu lewat `color`.
 
 | File | Kebiasaan |
 | --- | --- |
