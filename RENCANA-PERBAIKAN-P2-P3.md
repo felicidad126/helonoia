@@ -230,6 +230,6 @@ Dikerjakan di awal Sesi 3 bila PR 2 sudah di-merge dan tayang. Bila belum, Sesi 
 - Prasyarat PR 1: sudah di-merge (felicidad126/helonoia#15, ditambah #16 dan #17 untuk progres) dan tayang. Fase 4 rencana P1 sudah dikerjakan Sesi 1 (41/41 di live, Aksesibilitas 4, cek HP Android oleh pemilik), jadi Sesi 2 tidak mengulanginya.
 - Branch: `claude/nice-mayer-w1klkh`
 - Base PR: `main` (PR 1 sudah di-merge, jadi tidak ditumpuk)
-- PR: (diisi di Langkah 3.2)
+- PR: [felicidad126/helonoia#18](https://github.com/felicidad126/helonoia/pull/18) (base `main`)
 - Hasil verifikasi lokal: `node cek/verify-p2.js http://localhost:8080/` **63/63 lulus**. `node cek/verify-p1.js http://localhost:8080/` **44/44 lulus** (PR 1 tidak rusak).
 - Hasil verifikasi live: (diisi di Sesi 3)
