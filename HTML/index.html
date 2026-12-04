@@ -79,7 +79,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* Semua warna diambil dari logo (helonoia/helonoia_monster.py) */
 :root{
@@ -204,7 +205,8 @@ p{margin:0;text-wrap:pretty}
   border-radius:20px 20px 20px 4px;background:var(--paper);color:var(--paper-ink);font:600 15px/1.35 var(--f-t);
   box-shadow:0 14px 34px rgba(0,0,0,.4);transform-origin:0 100%}
 .mk-hint{flex-wrap:wrap;transition:opacity .4s}
-.calm-toggle{min-height:28px;padding:5px 12px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--lilac);font:600 13px/1 var(--f-t);cursor:pointer;transition:color .2s,box-shadow .2s}
+.calm-toggle{position:relative;min-height:28px;padding:5px 12px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--lilac);font:600 13px/1 var(--f-t);cursor:pointer;transition:color .2s,box-shadow .2s}
+.calm-toggle::after{content:"";position:absolute;inset:-9px 0} /* perluas area sentuh ke 46px tanpa mengubah tata letak */
 .calm-toggle:hover{color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
 .calm-os .calm-toggle{display:none} /* setelan OS sudah menenangkan halaman, tak ada gerakan otomatis untuk dihentikan */
 .mk-hint svg{width:18px;height:18px;flex:none}
