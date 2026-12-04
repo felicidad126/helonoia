@@ -1,7 +1,7 @@
 # Rencana: perbaikan P2–P3 teknis dan tata letak di helonoia.com
 
 Sumber: audit `$impeccable audit` terhadap https://helonoia.com/ (3 Desember 2026, skor 16/20).
-Status: **selesai dikerjakan di Sesi 2 (4 Des 2026), PR 2 menunggu merge.** Kontak dilewati atas pilihan pemilik. Fase 4 dikerjakan di awal Sesi 3.
+Status: **selesai (4 Des 2026).** PR 2 di-merge dan tayang, dan Fase 4 (verifikasi live) sudah dikerjakan di Sesi 2 atas permintaan pemilik. Kontak dilewati atas pilihan pemilik. Sesi 3 bisa langsung mulai `RENCANA-KARTU-SIFAT.md`.
 
 ## Rangkaian rencana: satu sesi per PR
 
@@ -225,11 +225,16 @@ Dikerjakan di awal Sesi 3 bila PR 2 sudah di-merge dan tayang. Bila belum, Sesi 
 | 1. Hero HP | selesai. Tombol "Kenalan dulu" bawahnya di 466 (iPhone 13, tinggi layar 664), 443 (Pixel 7, 839), 461 (360×640, 640) |
 | 2. Anatomi, glow, kontak | selesai. Anatomi dan glow selesai. Kontak dilewati (pilihan pemilik) |
 | 3. Dokumen dan PR | selesai, PR dibuka |
-| 4. Verifikasi live | belum (dikerjakan di awal Sesi 3) |
+| 4. Verifikasi live | selesai di Sesi 2 (pemilik meminta setelah merge). `verify-p2.js` 63/63 dan `verify-p1.js` 44/44 di live. Audit ulang: Responsif 4 dan Integritas 3, tidak turun (lihat di bawah) |
 
 - Prasyarat PR 1: sudah di-merge (felicidad126/helonoia#15, ditambah #16 dan #17 untuk progres) dan tayang. Fase 4 rencana P1 sudah dikerjakan Sesi 1 (41/41 di live, Aksesibilitas 4, cek HP Android oleh pemilik), jadi Sesi 2 tidak mengulanginya.
 - Branch: `claude/nice-mayer-w1klkh`
 - Base PR: `main` (PR 1 sudah di-merge, jadi tidak ditumpuk)
 - PR: [felicidad126/helonoia#18](https://github.com/felicidad126/helonoia/pull/18) (base `main`)
 - Hasil verifikasi lokal: `node cek/verify-p2.js http://localhost:8080/` **63/63 lulus**. `node cek/verify-p1.js http://localhost:8080/` **44/44 lulus** (PR 1 tidak rusak).
-- Hasil verifikasi live: (diisi di Sesi 3)
+- Hasil verifikasi live (4 Des, setelah merge `6ca4699` dan deploy sukses; HTML live identik dengan `main`):
+  - `node cek/verify-p2.js https://helonoia.com/`: **63/63 lulus** (sebelum perubahan 44/63).
+  - `node cek/verify-p1.js https://helonoia.com/`: **44/44 lulus**.
+  - `impeccable detect` di live: 6 temuan per viewport (1280 dan 390), sebelumnya 9. `radial-halo`, `radial-spotlight-glow` dan `ai-color-palette` hilang, dan tidak ada temuan baru. Sisanya: `icon-tile-stack` ×4 (kartu Sifat, PR 3), `overused-font` (Plus Jakarta Sans, pilihan brand), `bounce-easing` (pantulan gelembung yang disengaja, diganti fade di mode tenang).
+  - `$impeccable audit helonoia.com` (penilaian Sesi 2): Aksesibilitas 4, Performa 3, Theming 3, **Responsif 4**, **Integritas 3**, total 17/20. Rincian per dimensi audit 3 Des tidak tersimpan, jadi "Integritas tidak turun" dinilai dari detector (9 menjadi 6 temuan, tidak ada yang baru). Responsif: tanpa scroll horizontal dari 320 sampai 1920px, dan semua target sentuh ≥24px (WCAG 2.5.8). Tombol "Diamkan monster" setinggi 28px masih di bawah 44px (P3).
+  - Temuan yang masih terbuka: kartu Sifat (P2, PR 3), kontak kosong (P2, menunggu data pemilik), area sentuh "Diamkan monster" dan Google Fonts yang memblokir render (P3).
