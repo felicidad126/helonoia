@@ -151,13 +151,16 @@ Tidak ada sesi lanjutan setelah PR 3. Setelah PR 1–3 di-merge, buka satu sesi 
 | 1. Arah desain (pilihan pemilik) | selesai. Tiga varian (A cap lime bernomor, B satu lembar catatan, C ikon sebagai ilustrasi) lolos detector. Pemilik memilih C |
 | 2. Bangun arah pilihan | selesai. Hanya CSS `.traits`/`.trait` yang berubah, markup dan copy tidak disentuh |
 | 3. Dokumen dan PR | selesai, PR dibuka |
-| 4. Verifikasi live | belum (sesi singkat setelah merge) |
+| 4. Verifikasi live | selesai (4 Des 2026), lihat di bawah |
 
 - Arah pilihan pemilik: **C. Ikon sebagai ilustrasi.** Empat kartu berukuran tidak sama (7/5 lalu 5/7 kolom di desktop, satu kolom di HP). Ikon dari `helonoia/ikon/` dibuat besar dan terpotong di sudut kartu, tanpa kotak ikon. Kartu 2 memakai `--deep`, kartu 4 memakai `--bg` dengan ikon lime. Tanpa warna, font, atau gambar baru.
 - Branch: `claude/sweet-noether-2s2k97`
 - Base PR: `main` (PR 1 dan PR 2 sudah di-merge)
 - PR: [felicidad126/helonoia#20](https://github.com/felicidad126/helonoia/pull/20) (base `main`)
 - Hasil verifikasi lokal: `node cek/verify-sifat.js http://localhost:8080/` **29/29 lulus**. `verify-p1.js` **44/44 lulus**. `verify-p2.js` **63/63 lulus**.
-- Hasil verifikasi live: (diisi di sesi setelah merge)
+- Merge: PR 3 di-merge oleh pemilik (4 Des 2026, 10:41 UTC), deploy `Deploy helonoia.com` sukses di `1669594`.
+- Hasil verifikasi live (helonoia.com, setelah deploy): `verify-sifat.js` **29/29**, `verify-p1.js` **44/44**, `verify-p2.js` **63/63**.
+- `impeccable detect` di live (1280 dan 390): `icon-tile-stack` hilang. Sisa 2 temuan, keduanya dinilai disengaja dan tidak diubah: `bounce-easing` pada `p.mk-bubble` (gelembung bicara monster, overshoot kecil 0,3 dtk, mode calm memakai ease-out) dan `overused-font` pada Plus Jakarta Sans (font teks pilihan merek).
+- Skor Integritas Implementasi: **4** (koheren dan disengaja, dengan dua catatan di atas). Dimensi audit lain tidak dihitung ulang sesi ini.
 - Fase 4 rencana P2-P3 (verifikasi live PR 2) belum dikerjakan di sesi ini. Dikerjakan bersama Fase 4 rencana ini setelah PR 3 di-merge.
 - Catatan: cek "tanpa transform aktif" di `verify-sifat.js` sengaja mengabaikan elemen SVG (atribut `rotate(-90)` bawaan ikon) dan elemen yang terpotong `overflow:hidden` pada cek scroll horizontal (ikon besar C memang terpotong).
