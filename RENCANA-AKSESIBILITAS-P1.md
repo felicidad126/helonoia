@@ -1,7 +1,7 @@
 # Rencana: perbaikan aksesibilitas P1 di helonoia.com
 
 Sumber: audit `$impeccable audit` terhadap https://helonoia.com/ (3 Desember 2026, skor 16/20).
-Status: **selesai dikerjakan (4 Des 2026), PR menunggu merge.** Setelah merge, jalankan Fase 4.
+Status: **Fase 0 sampai 3 selesai dan sudah tayang (PR #15 di-merge 4 Des 2026). Fase 4: verifikasi live selesai, tinggal cek manual di HP Android (Langkah 4.2).**
 
 Dua temuan P1 yang dikerjakan:
 
@@ -170,5 +170,5 @@ Terverifikasi bila: situs live lulus `verify-p1.js`, dan skor Aksesibilitas audi
 | 0. Alat verifikasi | selesai (`verify-p1.js`, di luar repo; merah di live sebelum perubahan) |
 | 1. Gerak | selesai (41/41 cek lokal hijau) |
 | 2. Fokus | selesai (ring night di lime 16,87:1) |
-| 3. Dokumen dan PR | selesai, PR dibuka |
-| 4. Verifikasi live | belum |
+| 3. Dokumen dan PR | selesai, PR #15 di-merge dan sudah deploy |
+| 4. Verifikasi live | 4.1 selesai (`verify-p1.js` di situs live 41/41 lulus; audit ulang: Aksesibilitas 4 menurut penilaian sesi ini, temuan tersisa hanya P2/P3 di luar cakupan). 4.2 belum: cek di HP Android dengan mode hemat baterai, oleh pemilik |
