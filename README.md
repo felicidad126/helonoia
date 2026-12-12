@@ -13,7 +13,7 @@ Halaman perkenalan brand **Helonoia** beserta aset mereknya: maskot, logo, dan i
 | [`cek/`](cek/) | Skrip verifikasi halaman brand (Playwright + Chromium, tanpa `package.json`): `verify-p1.js` (mode tenang, tombol "Diamkan monster", ring fokus) , `verify-p2.js` (hero di HP, desktop tidak bergeser, penanda anatomi, glow, kontak), `verify-sifat.js` (kartu Sifat) dan `verify-sisa.js` (area sentuh tombol tenang dan font tidak memblokir render). Jalankan `python3 -m http.server 8080 -d HTML`, lalu `node cek/verify-p1.js http://localhost:8080/` dan `node cek/verify-p2.js http://localhost:8080/`. Tambahkan `--foto=<folder>` untuk menyimpan screenshot. |
 | [`JADWAL-PINDAH-DOMAIN.md`](JADWAL-PINDAH-DOMAIN.md) | Jadwal awal pindah domain (tidak dipakai, karena migrasi dipercepat), beserta langkah rollback dan skrip uji untuk pemantauan. |
 | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Deploy otomatis `HTML/` ke server setiap push ke `main`. Cara menyiapkannya: [`DEPLOY-HELONOIA.md`](DEPLOY-HELONOIA.md#update-otomatis-cicd). |
-| [`helonoia/`](helonoia/) | Gambar asli maskot (`helonoia_maskot.webp`) dan versi vektornya (`noi_maskot_vektor.svg`), serta generator tulisan logo dan maskot versi lama (`helonoia_monster.py`) beserta hasilnya. |
+| [`helonoia/`](helonoia/) | Gambar asli maskot (`helonoia_maskot.webp`), versi vektornya (`noi_maskot_vektor.svg`), empat pose tambahan NOI (`noi_pose_*.webp`), serta generator tulisan logo dan maskot versi lama (`helonoia_monster.py`) beserta hasilnya. |
 | [`helonoia/ikon/`](helonoia/ikon/) | Ikon untuk bagian "Empat kebiasaan kami". |
 | [`.claude/skills/web-artifacts-builder/`](.claude/skills/web-artifacts-builder/) | Skill Claude Code untuk membuat artifact React + Tailwind + shadcn/ui. Salinan dari skill bawaan Anthropic yang langkah bundle-nya sudah diperbaiki; otomatis dipakai saat Claude Code membuka repo ini. |
 
@@ -52,6 +52,7 @@ cd helonoia && python3 helonoia_monster.py
 | --- | --- |
 | `helonoia_maskot.webp` | Maskot sekarang, gambar asli dengan latar transparan (bukan hasil generator) |
 | `noi_maskot_vektor.svg` | Maskot sekarang (NOI) dijiplak ulang jadi vektor, latar transparan: 9 lapisan warna (siluet dan garis, badan ungu, dua bayangan ungu, lilac, lilac terang, putih, tanduk dan ekor lime, bayangan lime), masing-masing satu `<path>` ber-`id`. Versi ini juga ada di Canva dengan judul "NOI – Maskot Helonoia (vektor)" |
+| `noi_pose_melambai.webp`, `noi_pose_kaget.webp`, `noi_pose_lompat.webp`, `noi_pose_berburu_typo.webp` | Pose tambahan NOI: melambai (masih latihan), kaget karena sapaannya dibalas, lompat senang, dan berburu typo dengan kaca pembesar. WebP 1080×1080, latar transparan. Tinggi badan dan titik tengahnya sama dengan NOI asli di halaman 1 desain Canva, jadi keempatnya bisa ditukar tanpa mengubah tata letak. Ciri tetapnya: 3 cakar di tiap tangan dan kaki, tanduk kanan lebih besar, ekor bergaris lime. Dibuat dengan AI di Canva, lalu dicek ulang terhadap gambar asli. Sumbernya halaman 2–5 di desain Canva "NOI – Maskot Helonoia (vektor)" |
 | `helonoia_monster.svg` | Maskot lama, latar transparan |
 | `helonoia_monster_bg.svg` / `.png` | Maskot lama, latar gelap `#120B1E` |
 | `helonoia_logo.svg` / `.png` | Logo lama lengkap (maskot + tulisan), latar gelap |
